@@ -1,18 +1,6 @@
 {
   "configurations": [
     {
-      "name": "MinGW",
-      "includePath": [
-        "${workspaceFolder}/**",
-        "${workspaceFolder}/cpp/include"
-      ],
-      "defines": ["_DEBUG"],
-      "compilerPath": "C:/MinGW/bin/g++.exe",
-      "cStandard": "c11",
-      "cppStandard": "c++14",
-      "intelliSenseMode": "windows-gcc-x86"
-    },
-    {
       "name": "Linux",
       "includePath": [
         "${workspaceFolder}/**",
@@ -23,6 +11,18 @@
       "cStandard": "c11",
       "cppStandard": "c++17",
       "intelliSenseMode": "linux-gcc-x64"
+    },
+    {
+      "name": "MinGW",
+      "includePath": [
+        "${workspaceFolder}/**",
+        "${workspaceFolder}/cpp/include"
+      ],
+      "defines": ["_DEBUG"],
+      "compilerPath": "C:/MinGW/bin/g++.exe",
+      "cStandard": "c11",
+      "cppStandard": "c++14",
+      "intelliSenseMode": "windows-gcc-x86"
     }
   ],
   "version": 4

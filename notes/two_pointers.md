@@ -13,5 +13,5 @@
 Usually O(n) time, O(1) extra space.
 
 ## My solutions here
-- `cpp/strings/ReverseVowelsInWord.cpp`, `cpp/strings/ReverseStringUsingRecursion.cpp`
-- `java/src/com/prep/strings/ReverseString.java`
+- `cpp/strings/0345_reverse_vowels_of_a_string.cpp`, `cpp/strings/print_string_reverse_recursive.cpp`
+- `java/src/com/prep/strings/LC0344ReverseString.java`

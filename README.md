@@ -22,7 +22,10 @@ scripts/             misc helper scripts
 - One self-contained file per problem: a solution class exposing `perform()`,
   and a free `main()` at the bottom that runs it. Each file compiles and runs
   on its own.
-- Name files after the problem (optionally `NNNN_Title` with the LeetCode number).
+- Name C++ problem files `NNNN_descriptive_problem_name.cpp`, using a four-digit
+  LeetCode number and an optional approach suffix. General exercises use descriptive
+  snake_case names without a problem number.
+- Name Java problem files and their public classes `LCNNNNDescriptiveProblemName`.
 - Group by **pattern/topic**, not by difficulty — makes review by technique easy.
 - Shared boilerplate (`ListNode`, `TreeNode`) lives in `cpp/include` and
   `java/src/com/prep/common`.
@@ -31,14 +34,16 @@ scripts/             misc helper scripts
 
 **C++** (WSL / g++) — build and run a single file:
 ```
-g++ -std=c++20 -Wall -Wextra -g -Icpp/include cpp/strings/Flowerbed.cpp -o build/Flowerbed
-./build/Flowerbed
+mkdir -p build
+g++ -std=c++20 -Wall -Wextra -g -Icpp/include cpp/strings/0605_can_place_flowers.cpp -o build/0605_can_place_flowers
+./build/0605_can_place_flowers
 ```
-In VS Code: open the file and press `Ctrl+Shift+B` — the "build & run current
-file" task compiles it into `build/` and runs it. Type `sol` for the solution snippet.
+In VS Code: open a `.cpp` or `java/src/**/*.java` file and press `Ctrl+Shift+B`.
+The "Build & run current source file" task compiles it into `build/` and runs it.
+Type `sol` for the solution snippet.
 
 **Java**:
 ```
-javac -d build/java java/src/com/prep/strings/ReverseString.java
-java -cp build/java com.prep.strings.ReverseString
+javac -d build/java java/src/com/prep/strings/LC0344ReverseString.java
+java -cp build/java com.prep.strings.LC0344ReverseString
 ```

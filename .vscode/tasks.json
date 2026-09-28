@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Run current Java or C++ file",
+      "label": "Build & run current source file",
       "type": "shell",
       "problemMatcher": [],
       "group": {
@@ -14,36 +14,15 @@
         "panel": "shared",
         "clear": true
       },
-      "detail": "Compile and run the active Java or C++ file without changing launch.json",
+      "detail": "Build and run the open C++ or Java file",
       "linux": {
-        "command": "f=\"${relativeFile}\"; case \"$f\" in *.java) fqn=$(printf '%s' \"$f\" | sed 's#^java/src/##; s#\\.java$##; s#/#.#g'); mkdir -p build/java && javac -d build/java -sourcepath java/src \"$f\" && java -cp build/java \"$fqn\" ;; *.cpp) mkdir -p build && g++ -std=c++17 -Wall -Wextra -g -Icpp/include \"$f\" -o \"build/${fileBasenameNoExtension}\" && \"./build/${fileBasenameNoExtension}\" ;; *) echo \"Unsupported file type: $f\"; exit 1 ;; esac"
+        "command": "f=\"${relativeFile}\"; case \"$f\" in *.cpp) mkdir -p build && g++ -std=c++17 -Wall -Wextra -g -Icpp/include \"$f\" -o \"build/${fileBasenameNoExtension}\" && \"./build/${fileBasenameNoExtension}\" ;; java/src/*.java) rel=$(printf '%s' \"$f\" | sed -e 's#^java/src/##' -e 's#\\.java$##'); fqn=$(printf '%s' \"$rel\" | tr '/' '.'); mkdir -p build/java && javac -d build/java -sourcepath java/src \"$f\" && java -cp build/java \"$fqn\" ;; *) printf 'Open a .cpp file or a Java source file under java/src.\\n' >&2; exit 1 ;; esac"
+      },
+      "osx": {
+        "command": "f=\"${relativeFile}\"; case \"$f\" in *.cpp) mkdir -p build && g++ -std=c++17 -Wall -Wextra -g -Icpp/include \"$f\" -o \"build/${fileBasenameNoExtension}\" && \"./build/${fileBasenameNoExtension}\" ;; java/src/*.java) rel=$(printf '%s' \"$f\" | sed -e 's#^java/src/##' -e 's#\\.java$##'); fqn=$(printf '%s' \"$rel\" | tr '/' '.'); mkdir -p build/java && javac -d build/java -sourcepath java/src \"$f\" && java -cp build/java \"$fqn\" ;; *) printf 'Open a .cpp file or a Java source file under java/src.\\n' >&2; exit 1 ;; esac"
       },
       "windows": {
-        "command": "$src = '${relativeFile}'; if ($src.EndsWith('.java')) { $rel = $src -replace '^java[\\\\/]src[\\\\/]',''; $fqn = ($rel -replace '\\.java$','') -replace '[\\\\/]','.'; if (!(Test-Path build/java)) { New-Item -ItemType Directory build/java | Out-Null }; javac -d build/java -sourcepath java/src $src; if ($?) { java -cp build/java $fqn }; exit $LASTEXITCODE }; if ($src.EndsWith('.cpp')) { if (!(Test-Path build)) { New-Item -ItemType Directory build | Out-Null }; g++ -std=c++14 -Wall -Wextra -g -Icpp/include $src -o build/${fileBasenameNoExtension}.exe; if ($?) { & build/${fileBasenameNoExtension}.exe }; exit $LASTEXITCODE }; Write-Error ('Unsupported file type: ' + $src); exit 1",
-        "options": {
-          "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-Command"] }
-        }
-      }
-    },
-    {
-      "label": "C++: build & run current file",
-      "type": "shell",
-      "problemMatcher": {
-        "base": "$gcc",
-        "fileLocation": ["relative", "${workspaceFolder}"]
-      },
-      "group": "build",
-      "presentation": {
-        "reveal": "always",
-        "panel": "shared",
-        "clear": true
-      },
-      "detail": "Compile the open .cpp into build/ and run it (Windows: MinGW+PowerShell, Linux: g++)",
-      "linux": {
-        "command": "mkdir -p build && g++ -std=c++17 -Wall -Wextra -g -Icpp/include \"${relativeFile}\" -o \"build/${fileBasenameNoExtension}\" && \"./build/${fileBasenameNoExtension}\""
-      },
-      "windows": {
-        "command": "if (!(Test-Path build)) { New-Item -ItemType Directory build | Out-Null }; g++ -std=c++14 -Wall -Wextra -g -Icpp/include \"${relativeFile}\" -o \"build/${fileBasenameNoExtension}.exe\"; if ($?) { & \"build/${fileBasenameNoExtension}.exe\" }",
+        "command": "$src = \"${relativeFile}\"; $ext = [System.IO.Path]::GetExtension($src).ToLowerInvariant(); if ($ext -eq '.cpp') { if (!(Test-Path build)) { New-Item -ItemType Directory build | Out-Null }; g++ -std=c++17 -Wall -Wextra -g \"$src\" -o \"build/${fileBasenameNoExtension}.exe\"; if ($LASTEXITCODE -eq 0) { & \"build/${fileBasenameNoExtension}.exe\" }; exit $LASTEXITCODE }; if ($ext -eq '.java') { $rel = $src -replace '^(java[\\\\/]src[\\\\/]+)', ''; if ($rel -eq $src) { Write-Error 'Open a Java source file under java/src.'; exit 1 }; $fqn = (($rel -replace '\\.java$', '') -replace '[\\\\/]', '.'); if (!(Test-Path build/java)) { New-Item -ItemType Directory build/java | Out-Null }; javac -d build/java -sourcepath java/src \"$src\"; if ($LASTEXITCODE -eq 0) { java -cp build/java $fqn }; exit $LASTEXITCODE }; Write-Error 'Open a .cpp file or a Java source file under java/src.'; exit 1",
         "options": {
           "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-Command"] }
         }
@@ -66,26 +45,6 @@
       },
       "windows": {
         "command": "if (!(Test-Path build)) { New-Item -ItemType Directory build | Out-Null }; g++ -std=c++14 -Wall -Wextra -g -Icpp/include \"${relativeFile}\" -o \"build/${fileBasenameNoExtension}.exe\"",
-        "options": {
-          "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-Command"] }
-        }
-      }
-    },
-    {
-      "label": "Java: run current file (no launch config)",
-      "type": "shell",
-      "problemMatcher": [],
-      "group": "build",
-      "presentation": {
-        "reveal": "always",
-        "panel": "shared"
-      },
-      "detail": "Compile and run the open .java without changing launch.json",
-      "linux": {
-        "command": "f=\"${relativeFile}\"; fqn=$(printf '%s' \"$f\" | sed 's#^java/src/##; s#\\.java$##; s#/#.#g'); mkdir -p build/java && javac -d build/java -sourcepath java/src \"$f\" && java -cp build/java \"$fqn\""
-      },
-      "windows": {
-        "command": "$src = \"${relativeFile}\"; $rel = $src -replace '^java[\\\\/]src[\\\\/]',''; $fqn = ($rel -replace '\\.java$','') -replace '[\\\\/]','.'; if (!(Test-Path build/java)) { New-Item -ItemType Directory build/java | Out-Null }; javac -d build/java -sourcepath java/src \"$src\"; if ($?) { java -cp build/java $fqn }",
         "options": {
           "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-Command"] }
         }

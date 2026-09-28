@@ -18,7 +18,28 @@
         // Use the "Linux" entry from c_cpp_properties.json in the container
         "C_Cpp.default.compilerPath": "/usr/bin/g++",
         "C_Cpp.default.intelliSenseMode": "linux-gcc-x64",
-        "C_Cpp.default.cppStandard": "c++17"
+        "C_Cpp.default.cppStandard": "c++17",
+        "C_Cpp.autocomplete": "default",
+        "[cpp]": {
+          "editor.quickSuggestions": {
+            "other": "on",
+            "comments": "off",
+            "strings": "off"
+          },
+          "editor.suggestOnTriggerCharacters": true,
+          "editor.inlineSuggest.enabled": false,
+          "editor.snippetSuggestions": "none"
+        },
+        "[java]": {
+          "editor.quickSuggestions": {
+            "other": "on",
+            "comments": "off",
+            "strings": "off"
+          },
+          "editor.suggestOnTriggerCharacters": true,
+          "editor.inlineSuggest.enabled": false,
+          "editor.snippetSuggestions": "none"
+        }
       }
     }
   },
