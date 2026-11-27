@@ -1,5 +1,17 @@
 package com.prep.legacy;
 
+/*
+ * LeetCode 24 - Swap Nodes in Pairs
+ * https://leetcode.com/problems/swap-nodes-in-pairs/
+ *
+ * Swap each adjacent pair of linked-list nodes without changing node values.
+ *
+ * Example:
+ *   Input: head = [1,2,3,4]
+ *   Output: [2,1,4,3]
+ *   Why: The pairs (1,2) and (3,4) exchange positions.
+ */
+
 class ListNode {
 	int val;
 	ListNode next;

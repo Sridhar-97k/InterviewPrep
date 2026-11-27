@@ -1,5 +1,18 @@
 package com.prep.legacy;
 
+/*
+ * LeetCode 27 - Remove Element
+ * https://leetcode.com/problems/remove-element/
+ *
+ * Remove every occurrence of val in-place and return the number of remaining
+ * elements; only the first returned-count positions matter afterward.
+ *
+ * Example:
+ *   Input: nums = [3,2,2,3], val = 3
+ *   Output: k = 2, with nums beginning [2,2]
+ *   Why: Removing both 3s leaves two retained values.
+ */
+
 public class LC0027RemoveElement {
 	void shiftToTheLeftByOne(int nums[]) {
 		for (int i = 0; i < (nums.length - 1); i++)

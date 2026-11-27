@@ -1,5 +1,19 @@
 package com.prep.legacy;
 
+/*
+ * LeetCode 36 - Valid Sudoku
+ * https://leetcode.com/problems/valid-sudoku/
+ *
+ * Check whether the filled cells of a 9-by-9 Sudoku board contain no repeated
+ * digit in any row, column, or 3-by-3 box.
+ *
+ * Example:
+ *   Input rows: ["53..7....","6..195...",".98....6.","8...6...3",
+ *                "4..8.3..1","7...2...6",".6....28.","...419..5","....8..79"]
+ *   Output: true
+ *   Why: Every populated row, column, and box contains unique digits.
+ */
+
 import java.util.*;
 
 public class LC0036ValidSudoku {
