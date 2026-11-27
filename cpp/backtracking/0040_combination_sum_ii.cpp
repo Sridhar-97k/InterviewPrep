@@ -13,6 +13,12 @@ Source constraints:
 - 1 <= candidates[i] <= 50
 - 1 <= target <= 30
 
+Example:
+Input: candidates = [10,1,2,7,6,1,5], target = 8
+Output: [[1,1,6],[1,2,5],[1,7],[2,6]]
+Why: These are the unique combinations totaling 8 when each input item is
+used at most once.
+
 Target: exponential/output-sensitive time; O(n) auxiliary recursion space
 excluding the returned output.
 

@@ -1,3 +1,16 @@
+/*
+ * LeetCode 605 - Can Place Flowers
+ * https://leetcode.com/problems/can-place-flowers/
+ *
+ * Determine whether n new flowers can be planted in empty plots without any
+ * two planted plots being adjacent.
+ *
+ * Example:
+ *   Input: flowerbed = [1,0,0,0,1], n = 1
+ *   Output: true
+ *   Why: A flower can be placed in the middle plot without adjacent flowers.
+ */
+
 #include <vector>
 #include <algorithm>
 #include <iostream>

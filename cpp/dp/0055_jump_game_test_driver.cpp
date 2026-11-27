@@ -1,10 +1,14 @@
 // =====================================================================
 // LeetCode 55 - Jump Game  |  TEST DRIVER (no solution included)
+// https://leetcode.com/problems/jump-game/
 // =====================================================================
 //
 // nums[i] is the maximum jump length from index i. Starting at index 0,
 // return true if the last index is reachable.
 // Constraints: 1 <= n <= 10^4, 0 <= nums[i] <= 10^5
+//
+// Example: nums = [2,3,1,1,4] -> true. Jump from index 0 to 1, then
+// from index 1 to the last index.
 //
 // ---------------------------------------------------------------------
 // USAGE

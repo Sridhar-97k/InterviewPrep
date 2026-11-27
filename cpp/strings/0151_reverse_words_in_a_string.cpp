@@ -1,3 +1,16 @@
+/*
+ * LeetCode 151 - Reverse Words in a String
+ * https://leetcode.com/problems/reverse-words-in-a-string/
+ *
+ * Reverse the order of the words while producing single spaces between words
+ * and no leading or trailing spaces.
+ *
+ * Example:
+ *   Input: s = "the sky is blue"
+ *   Output: "blue is sky the"
+ *   Why: The four words appear in reverse order.
+ */
+
 #include<string>
 #include<algorithm>
 #include<vector>

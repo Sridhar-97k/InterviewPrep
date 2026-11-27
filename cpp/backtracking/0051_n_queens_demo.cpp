@@ -1,3 +1,17 @@
+/*
+ * LeetCode 51 - N-Queens
+ * https://leetcode.com/problems/n-queens/
+ *
+ * Return every distinct placement of n queens on an n-by-n board in which no
+ * two queens attack one another.
+ *
+ * Example:
+ *   Input: n = 4
+ *   Output: two valid board configurations
+ *   Why: Exactly two arrangements place four queens with no shared row,
+ *        column, or diagonal.
+ */
+
 #include <iostream>
 #include <vector>
 using namespace std;

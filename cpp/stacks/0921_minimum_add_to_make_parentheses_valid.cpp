@@ -1,3 +1,15 @@
+/*
+ * LeetCode 921 - Minimum Add to Make Parentheses Valid
+ * https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/
+ *
+ * Return the fewest parentheses that must be inserted to make the string valid.
+ *
+ * Example:
+ *   Input: s = "())"
+ *   Output: 1
+ *   Why: One additional opening parenthesis balances the final closing one.
+ */
+
 #include <string>
 #include <stack>
 #include <iostream>

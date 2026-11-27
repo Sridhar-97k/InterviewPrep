@@ -16,6 +16,11 @@
 //   Note: both a successful `get` and a `put` on an existing key count as a use of that
 //   key for recency purposes.
 //
+// EXAMPLE
+//   Input: capacity 2; put(1,1), put(2,2), get(1), put(3,3), get(2)
+//   Output from gets: 1, -1
+//   Why: Accessing key 1 makes key 2 least-recently used, so inserting key 3 evicts 2.
+//
 // CONSTRAINTS (as given by the source)
 //   1 <= capacity <= 3000
 //   0 <= key <= 10^4

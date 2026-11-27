@@ -1,5 +1,12 @@
 // ============================================================================
 //  LeetCode 707 - Design Linked List
+//  https://leetcode.com/problems/design-linked-list/
+//
+//  Implement indexed retrieval, insertion at the head/tail/index, and deletion.
+//
+//  Example: addAtHead(1), addAtTail(3), addAtIndex(1,2), get(1),
+//  deleteAtIndex(1), get(1) -> results 2 and 3. The inserted 2 is retrieved,
+//  then deleting it exposes 3 at index 1.
 //
 //  Write your solution in the marked section. Then just:
 //

@@ -1,3 +1,16 @@
+/*
+ * LeetCode 238 - Product of Array Except Self
+ * https://leetcode.com/problems/product-of-array-except-self/
+ *
+ * For every index, return the product of all other array elements without
+ * using division and in linear time.
+ *
+ * Example:
+ *   Input: nums = [1,2,3,4]
+ *   Output: [24,12,8,6]
+ *   Why: At index 0, for example, 2 * 3 * 4 = 24.
+ */
+
 #include<string>
 #include<algorithm>
 #include<vector>

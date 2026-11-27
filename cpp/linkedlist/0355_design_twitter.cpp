@@ -15,6 +15,12 @@ Exact source constraints:
 - At most 3 * 10^4 calls will be made to postTweet, getNewsFeed, follow, and unfollow.
 - A user cannot follow themself.
 
+Example:
+Input: postTweet(1,5), getNewsFeed(1), follow(1,2), postTweet(2,6),
+       getNewsFeed(1), unfollow(1,2), getNewsFeed(1)
+Output feeds: [5], [6,5], [5]
+Why: Following user 2 adds their newer tweet to user 1's feed; unfollowing removes it.
+
 Target: post/follow/unfollow O(1) average; getNewsFeed O((F + 10) log F), where F is followed users;
         space O(total tweets + follow relationships).
 

@@ -1,3 +1,15 @@
+/*
+ * LeetCode 4 - Median of Two Sorted Arrays
+ * https://leetcode.com/problems/median-of-two-sorted-arrays/
+ *
+ * Find the median of two sorted integer arrays.
+ *
+ * Example:
+ *   Input: nums1 = [1,3], nums2 = [2]
+ *   Output: 2.0
+ *   Why: The merged order is [1,2,3], whose middle value is 2.
+ */
+
 #include <vector>
 #include <iostream>
 using namespace std;

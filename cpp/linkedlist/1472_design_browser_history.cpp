@@ -16,6 +16,11 @@ Source constraints:
 - homepage and url consist of '.' or lowercase English letters.
 - At most 5000 calls will be made to visit, back, and forward.
 
+Example:
+Start at leetcode.com; visit google.com, facebook.com, and youtube.com;
+back(1) -> facebook.com, back(1) -> google.com, forward(1) -> facebook.com.
+Why: Back and forward move through the recorded page order without exceeding it.
+
 Target: O(1) amortized time per operation / O(n) space
 
 Compile/run:

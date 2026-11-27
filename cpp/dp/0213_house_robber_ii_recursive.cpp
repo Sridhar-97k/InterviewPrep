@@ -1,3 +1,16 @@
+/*
+ * LeetCode 213 - House Robber II
+ * https://leetcode.com/problems/house-robber-ii/
+ *
+ * Find the greatest amount that can be robbed from circularly arranged houses
+ * without taking money from two adjacent houses.
+ *
+ * Example:
+ *   Input: nums = [2,3,2]
+ *   Output: 3
+ *   Why: The first and last houses are adjacent, so taking the middle house is best.
+ */
+
 #include <iostream>
 #include <vector>
 #include <chrono>

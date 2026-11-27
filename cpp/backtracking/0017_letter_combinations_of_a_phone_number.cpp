@@ -1,4 +1,17 @@
 /*
+ * LeetCode 17 - Letter Combinations of a Phone Number
+ * https://leetcode.com/problems/letter-combinations-of-a-phone-number/
+ *
+ * Return every letter combination represented by digits 2 through 9 on a
+ * telephone keypad.
+ *
+ * Example:
+ *   Input: digits = "23"
+ *   Output: ["ad","ae","af","bd","be","bf","cd","ce","cf"]
+ *   Why: Digit 2 contributes a/b/c and digit 3 contributes d/e/f.
+ */
+
+/*
 This code is incomplete. Complete it when you have finished backtracking. Park it for now. Dont waste time by visiting it
 
 */

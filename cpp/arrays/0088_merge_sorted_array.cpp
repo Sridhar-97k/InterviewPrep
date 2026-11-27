@@ -1,3 +1,16 @@
+/*
+ * LeetCode 88 - Merge Sorted Array
+ * https://leetcode.com/problems/merge-sorted-array/
+ *
+ * Merge two nondecreasing arrays into nums1, which has enough trailing space
+ * to hold every element.
+ *
+ * Example:
+ *   Input: nums1 = [1,2,3,0,0,0], m = 3, nums2 = [2,5,6], n = 3
+ *   Output: nums1 = [1,2,2,3,5,6]
+ *   Why: The first three values of nums1 and all of nums2 are merged in order.
+ */
+
 #include<vector>
 #include<iostream>
 using namespace std;

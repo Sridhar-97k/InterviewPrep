@@ -1,3 +1,16 @@
+/*
+ * LeetCode 39 - Combination Sum
+ * https://leetcode.com/problems/combination-sum/
+ *
+ * Return all unique combinations of distinct candidates that sum to a target;
+ * each candidate may be selected any number of times.
+ *
+ * Example:
+ *   Input: candidates = [2,3,6,7], target = 7
+ *   Output: [[2,2,3],[7]]
+ *   Why: Both 2 + 2 + 3 and 7 reach the target.
+ */
+
 #include <vector>
 #include <algorithm>
 #include <iostream>

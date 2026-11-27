@@ -1,3 +1,16 @@
+/*
+ * LeetCode 1768 - Merge Strings Alternately
+ * https://leetcode.com/problems/merge-strings-alternately/
+ *
+ * Interleave characters from two strings starting with word1, then append any
+ * characters left in the longer string.
+ *
+ * Example:
+ *   Input: word1 = "abc", word2 = "pqr"
+ *   Output: "apbqcr"
+ *   Why: Characters are selected alternately from the two words.
+ */
+
 #include <string>
 #include <iostream>
 using namespace std;

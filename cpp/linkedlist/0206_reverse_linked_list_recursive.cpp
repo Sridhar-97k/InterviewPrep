@@ -1,3 +1,15 @@
+/*
+ * LeetCode 206 - Reverse Linked List
+ * https://leetcode.com/problems/reverse-linked-list/
+ *
+ * Reverse a singly linked list and return its new head.
+ *
+ * Example:
+ *   Input: head = [1,2,3,4,5]
+ *   Output: [5,4,3,2,1]
+ *   Why: Every next pointer is reversed, making the former tail the new head.
+ */
+
 // Recursive C++ program to reverse a linked list
 #include <iostream>
 

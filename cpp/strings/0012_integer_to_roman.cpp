@@ -1,3 +1,15 @@
+/*
+ * LeetCode 12 - Integer to Roman
+ * https://leetcode.com/problems/integer-to-roman/
+ *
+ * Convert an integer to its Roman-numeral representation.
+ *
+ * Example:
+ *   Input: num = 3749
+ *   Output: "MMMDCCXLIX"
+ *   Why: 3000, 700, 40, and 9 map to MMM, DCC, XL, and IX.
+ */
+
 #include <string>
 #include <iostream>
 #include <algorithm>

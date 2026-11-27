@@ -1,3 +1,16 @@
+/*
+ * LeetCode 14 - Longest Common Prefix
+ * https://leetcode.com/problems/longest-common-prefix/
+ *
+ * Return the longest prefix shared by every string, or an empty string when
+ * no common prefix exists.
+ *
+ * Example:
+ *   Input: strs = ["flower","flow","flight"]
+ *   Output: "fl"
+ *   Why: Every input begins with "fl", but their next characters differ.
+ */
+
 #include <string>
 #include <vector>
 #include <iostream>

@@ -1,3 +1,16 @@
+/*
+ * LeetCode 345 - Reverse Vowels of a String
+ * https://leetcode.com/problems/reverse-vowels-of-a-string/
+ *
+ * Reverse only the vowels in a string while leaving all other characters in
+ * their original positions.
+ *
+ * Example:
+ *   Input: s = "IceCreAm"
+ *   Output: "AceCreIm"
+ *   Why: Reversing the vowel sequence I,e,e,A produces A,e,e,I.
+ */
+
 #include<string>
 #include<algorithm>
 #include<vector>
